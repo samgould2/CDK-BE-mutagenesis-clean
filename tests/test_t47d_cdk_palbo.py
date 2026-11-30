@@ -48,8 +48,8 @@ PUBLISHED = paths.RAW / "collaborator_panels" / "T47D_MCF7"
 #: panel -> the published file, which is named for the figure it drew
 FILES = {"4m": "marker_gene_panel_DMSO_palbo_stacked.svg",
          "S13e": "PCA.svg",
-         "S13g": "volcano_variant_vs_control.svg"}
-DRAWERS = {"4m": rp.panel_4m, "S13e": rp.panel_S13e, "S13g": rp.panel_S13g}
+         "S13f": "volcano_variant_vs_control.svg"}
+DRAWERS = {"4m": rp.panel_4m, "S13e": rp.panel_S13e, "S13f": rp.panel_S13f}
 
 
 def published(panel: str) -> str:
@@ -176,7 +176,7 @@ def test_every_character_matches_the_published_panel(panel):
 
 def test_the_published_volcano_prints_the_counts_this_repository_computes():
     """The legends are the only place the DE counts appear, so pin them here."""
-    printed = set(texts(published("S13g")))
+    printed = set(texts(published("S13f")))
     counts = rp.volcano_counts()
     assert len(counts) == 8
     for _, row in counts.iterrows():
@@ -260,13 +260,13 @@ def test_the_marker_panel_is_seventeen_genes_in_the_published_order():
     assert marker.shape == (17, 36)
 
 
-# ------------------------------------------------------ S13f, source only --
+# ------------------------------------------------------ S13g, source only --
 
 def test_the_gsea_inputs_ship_even_though_the_dot_plot_does_not():
-    """S13f is **source only**: its ranks and gene sets, but no redraw."""
+    """S13g is **source only**: its ranks and gene sets, but no redraw."""
     from cdkbe.source_data import PANELS, SUPP_DRAWN, SUPP_PANELS
 
-    assert "S13f" in SUPP_PANELS and "S13f" not in SUPP_DRAWN
+    assert "S13g" in SUPP_PANELS and "S13g" not in SUPP_DRAWN
     assert "4m" in PANELS
     ranks = rp.gsea_ranks()
     assert set(ranks["variant"]) == set(rp.CONTROL_FOR)

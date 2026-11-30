@@ -140,7 +140,7 @@ def figure_2b() -> dict:
             "per_replicate_LFC": _sf._cdk9_replicates(hits)}
 
 
-def figure_4p() -> dict:
+def figure_4o() -> dict:
     """CDK6 clinical resistance variants across the three CDK4/6 inhibitors."""
     from . import screen_figures as _sf
     hits = _sf._clinical_hits()

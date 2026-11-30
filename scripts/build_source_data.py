@@ -43,15 +43,14 @@ DESCRIPTIONS = {
            "logo_plots_CDK2_4_6_canonical.ipynb cell 29"),
     "4b": ("Resistance hits per drug by gene",
            "logo_plots_CDK2_4_6_canonical.ipynb cell 33"),
-    "4n": ("Xenograft tumour volume fold change, CDK6 R46W, palbociclib Day 7",
-           "invivo_xenograft_CDK6_palbociclib.ipynb cell 20"),
     "3d": ("CDK12/13 variant validation MTT: LC50 fold shift vs matched NT control, "
            "extra-sum-of-squares F test, Holm adjusted",
            "FACS_dose_response_2024_8_22.ipynb cells 136, 142-143"),
-    "4n": ("Xenograft tumour volume fold change, CDK6 R46W, palbociclib Day 7",
-           "invivo_xenograft_CDK6_palbociclib.ipynb cell 20"),
-    "4o": ("Xenograft Ki67, CDK6 R46W, palbociclib",
-           "invivo_xenograft_CDK6_palbociclib.ipynb cell 22"),
+    "4n": ("C018 xenograft tumour volume fold change, Day 7 / Day 1; CDK2 S261G, "
+           "CDK4 I51V and CDK6 R46W against their matched NT flanks",
+           "C018_boxplots.ipynb"),
+    "4o": ("CDK6 clinical resistance variants across the three CDK4/6 inhibitors",
+           "logo_plots_CDK2_4_6_canonical.ipynb (was figure 4p)"),
     "4m": ("T47D cell-cycle marker genes, z-score of log2 TPM within each "
            "treatment arm, DMSO and palbociclib",
            "marker_gene_panel.ipynb cells 3-7"),
@@ -61,12 +60,15 @@ SUPP_DESCRIPTIONS = {
     "S13e": ("T47D CDK variant RNA-seq PCA: top-500 most-variable genes of "
              "log2 TPM, mean-centred, SVD",
              "pca_plot.ipynb cells 5-7"),
-    "S13f": ("Hallmark gene-set members and where each sits in its variant's "
-             "pre-ranked list, palbociclib arm",
-             "cdkbe.source_data.rnaseq_t47d_palbo.gsea_ranks"),
-    "S13g": ("Variant-vs-NT differential expression counts and the "
+    "S13f": ("Variant-vs-NT differential expression counts and the "
              "proliferation genes each volcano labels",
              "volcano_plots.ipynb cells 3-5"),
+    "S13g": ("Hallmark gene-set members and where each sits in its variant's "
+             "pre-ranked list, palbociclib arm",
+             "cdkbe.source_data.rnaseq_t47d_palbo.gsea_ranks"),
+    "S13h": ("C018 xenograft Ki67 positivity; CDK2 S261G, CDK4 I51V and "
+             "CDK6 R46W against their matched NT flanks",
+             "C018_boxplots.ipynb"),
     "S1a": ("Cumulative population doublings, subpool 1 screen", "CPDS.ipynb cell 2"),
     "S1b": ("CPDs, SY-5609 retest screen", "CPDS.ipynb cell 4"),
     "S1c": ("CPDs, CDK12/13 screen", "CPDS.ipynb cell 6"),

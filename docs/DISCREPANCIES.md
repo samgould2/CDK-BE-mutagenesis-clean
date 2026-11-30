@@ -768,15 +768,21 @@ recomputes them.
 Figure 4g, 4i-4m and supplementary 13a-13j were contributed as finished
 figures: fourteen `.svg` and two `.png`, under
 `data/raw/collaborator_panels/T47D_MCF7/`. Nine of them are redrawn here --
-items 27, 31 and 35 -- one is **source only** (S13f, item 35), and
-`docs/COVERAGE.md` marks the remaining six **published image**: 4i, 4j, S13b,
-S13h, S13i and S13j.
+items 27, 31 and 35 -- one is **source only** (the GSEA dot plot, item 35),
+two are no longer manuscript panels at all (the C018 ABE paired flanks, item
+38), and `docs/COVERAGE.md` marks the remaining four **published image**: 4i,
+4j, S13b and S13i.
 
-**This item shrank twice.** It was written when ten panels were figure-only.
-The four cell-cycle panels came with their measurements from the start (item
-27); 4g and S13a were read back out of their own artwork (item 31); and 4m,
-S13e and S13g now redraw from the expression matrix that arrived afterwards
-(item 35), which also supplied S13f's input.
+Panel letters in this item are the ones those panels carried when it was
+written. Item 38 moved several of them: the GSEA dot plot is now S13g, the
+CDK6 Ki67 micrographs S13i.
+
+**This item shrank three times.** It was written when ten panels were
+figure-only. The four cell-cycle panels came with their measurements from the
+start (item 27); 4g and S13a were read back out of their own artwork (item
+31); 4m, the PCA and the volcano grid now redraw from the expression matrix
+that arrived afterwards (item 35), which also supplied the GSEA dot plot's
+input; and the C018 xenograft endpoint tables closed the last three (item 38).
 
 For the six that are left, this repository has the figure and not the table.
 Some of the SVGs carry their labels as real text -- enough to say that
@@ -1129,3 +1135,128 @@ Both mapping reads now pass `keep_default_na=False`. The nine move from
 not nine rows somebody forgot to fill in, but nine panels the authors said
 have no data file. The fourteen supplementary rows still counted unfilled are
 genuinely empty cells, and remain the open question they were.
+
+---
+
+## 38. The C018 ABE arm arrived, and figure 4's tail moved again
+
+**Status: reproduces the two published panels exactly.**
+
+The C018 xenograft is one experiment with two editors. Its CBE arm -- CDK6
+R46W against its non-targeting flank -- shipped here from the start, as the
+endpoint table `data/raw/invivo_xenograft/20261022_C018.csv` and the two
+panels `cdkbe.source_data.invivo` drew from it. Its ABE arm, CDK2 S261G and
+CDK4 I51V in the same design, did not: those mice reached this repository only
+as artwork, two paired-flank SVGs under `collaborator_panels/T47D_MCF7/` that
+`docs/COVERAGE.md` marked **published image** at supplementary 13h and 13i.
+
+The ABE endpoint table has now been delivered, in the same format as the CBE
+one. All three variants can therefore be drawn from numbers, and the
+manuscript draws them together -- one panel per measure, three variants side
+by side on a shared y axis:
+
+| | panel |
+|---|---|
+| **4n** | tumour volume fold change, Day 7 / Day 1, all three variants |
+| **S13h** | % Ki67+ cells, the same mice |
+
+`cdkbe.c018_panel` holds the layout and the statistics,
+`cdkbe.source_data.invivo_c018` the registry face of it, and
+`tests/test_c018_panels.py` compares both redraws to the delivered artwork
+character for character -- which pins all twelve p-values on each panel, and
+pins them to the published file rather than to a list in a test.
+
+**What this relabelled.** Figure 4 lost a panel and supplementary 13 lost one:
+
+| was | is now | panel |
+|---|---|---|
+| 4n | **4n** | xenograft tumour volume -- CDK6 only before, three variants now |
+| 4o | *gone* | xenograft Ki67, CDK6 only; now part of S13h |
+| 4p | **4o** | CDK6 clinical resistance variants |
+| S13f | **S13g** | GSEA dot plot (still **source only**) |
+| S13g | **S13f** | volcano grid |
+| S13h | *gone* | C018 ABE paired flanks, CDK2 S261G; now part of S13h |
+| S13i | **S13h** | xenograft Ki67, three variants -- a redraw, no longer artwork |
+| S13j | **S13i** | CDK6 R46W Ki67 micrographs (still **published image**) |
+
+This is the second time figure 4's tail has moved; item 28 is the first, and
+the same rule applies -- the mapping rows, the registry keys, the drawer names
+and the files the drawers write all follow the new letters, and anything
+citing the old ones means the panel, not the letter. Two panels that were
+**published image** are now redrawn, which is what item 26's count of six
+drops to four for.
+
+**Three files are kept that nothing now points at.** The two ABE paired-flank
+SVGs under `collaborator_panels/T47D_MCF7/` are the previous published form of
+13h and 13i, and `invivo.cdk6_tumor_volume`, `invivo.cdk6_ki67` and their two
+drawers in `invivo_figures` are the previous published form of 4n and 4o.
+They are out of the registries, so no reader reaches them under a panel
+letter, and they stay tested: `tests/test_source_data.py` still checks both
+tables against the shipped reference workbook, and
+`tests/test_invivo_figures.py` still checks both panels against the p-values
+that version printed.
+
+**One raw file was renamed.** `20261022_C018.csv` was redelivered alongside
+the ABE table under the name `C018_CBE.csv`, byte for byte identical
+(`0386168b...`). The vendored copy took the delivered name rather than ship
+twice; `data/MANIFEST.csv` keeps the original source path either way.
+
+---
+
+## 39. The three-variant panels annotate a two-sided paired test
+
+The CDK6-only panels and the three-variant panels that replaced them draw the
+same mice, and the inner brackets -- NT against the variant flank within a
+treatment arm -- do not print the same p-value:
+
+| | CDK6 R46W, Control | CDK6 R46W, palbociclib |
+|---|---|---|
+| volume, as 4n was | 0.44 | 0.34 |
+| volume, as 4n is | 0.44 | 0.68 |
+| Ki67, as 4o was | 0.12 | 0.69 |
+| Ki67, as S13h is | 0.12 | 0.63 |
+
+Same data, same paired t-test, different tail. `cdkbe.invivo_panel` applies
+the directional hypothesis this project pre-specified -- in the treated arm the
+resistant variant is expected to outgrow its control, so that bracket is
+one-sided `greater`, while the control arm has no predicted direction and is
+two-sided. That is why only the palbociclib column moves, and why the Control
+column is identical. (0.69 one-sided is 0.63 two-sided, not 1.38: above 0.5
+the two-sided value is 2(1-p).)
+
+The delivered notebook annotates **both** arms two-sided, and the published
+panels print what it computed, so `cdkbe.c018_panel` does the same. The outer
+brackets are unaffected: both versions test Control against palbociclib
+one-sided, in the pre-specified direction, and print the same value.
+
+Neither convention is wrong, and the repository does not pick one for the
+reader: `c018_panel.comparisons()` returns `p_paired_two_sided` and
+`p_paired_one_sided` for every inner bracket whichever the panel prints, both
+reach the source-data workbook, and `tests/test_c018_panels.py` pins the
+relationship between them.
+
+**What the one-sided convention would change, if it were adopted.** Of the
+twelve inner brackets on the two panels, exactly one changes its significance
+mark -- CDK4 I51V's Ki67 under palbociclib, which crosses 0.05:
+
+| panel | bracket | two-sided (printed) | one-sided |
+|---|---|---|---|
+| S13h | CDK4 I51V, palbociclib | 0.069 ns | **0.035 \*** |
+| 4n | CDK4 I51V, palbociclib | 0.0201 \* | 0.0100 \* |
+| 4n | CDK2 S261G, palbociclib | 0.41 ns | 0.21 ns |
+| 4n | CDK6 R44C_R46W, palbociclib | 0.68 ns | 0.34 ns |
+| S13h | CDK2 S261G, palbociclib | 0.47 ns | 0.76 ns |
+| S13h | CDK6 R44C_R46W, palbociclib | 0.63 ns | 0.69 ns |
+
+The second row is the near miss worth noting: halving 0.0201 gives 0.01003,
+which is above 0.01 by three parts in a thousand, so it stays one star.
+
+The Control-arm brackets are omitted: one-sided is not a defensible choice
+there, since the direction is only pre-specified under treatment. Note the
+last two rows -- a one-sided test in the pre-specified direction can report a
+*larger* p-value than the two-sided one, because the observed difference runs
+the other way. For CDK6 Ki67 under palbociclib it is 0.63 two-sided and 0.69
+one-sided, and in the Control arm 0.12 becomes 0.94.
+
+**Open:** which convention the manuscript should print. The panels as
+delivered are two-sided throughout, and this repository reproduces them.

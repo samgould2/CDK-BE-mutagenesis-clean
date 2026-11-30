@@ -59,9 +59,9 @@ FIGS = {
          "data/raw/collaborator_panels/T47D_cell_cycle", "figure"),
    "m": ("RNA-seq marker-gene panel, DMSO and palbociclib",
          "data/raw/collaborator_panels/T47D_MCF7/marker_gene_panel_DMSO_palbo_stacked.svg", "artwork"),
-   "n": ("Xenograft tumour volume, CDK6", "11_in_vivo_analysis/invivo_xenograft_CDK6_palbociclib.ipynb cell 20", "figure"),
-   "o": ("Xenograft Ki67, CDK6", "11_in_vivo_analysis/invivo_xenograft_CDK6_palbociclib.ipynb cell 22", "figure"),
-   "p": ("CDK6 clinical variants", "12_clinical_analysis/clinical.ipynb cells 19-23", "figure"),
+   "n": ("C018 xenograft tumour volume, CDK2 S261G / CDK4 I51V / CDK6 R46W",
+         "data/raw/collaborator_panels/C018_xenograft/C018_boxplots.ipynb", "figure"),
+   "o": ("CDK6 clinical variants", "12_clinical_analysis/clinical.ipynb cells 19-23", "figure"),
  }),
  5: ("CROP-seq single-cell readout", {k: (v, "cdkbe.beatseq.fig_panels", "data") for k, v in {
    "a": "Library composition", "b": "UMAP, A549", "c": "UMAP, T47D",

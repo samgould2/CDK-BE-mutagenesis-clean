@@ -1,12 +1,22 @@
-"""Xenograft panels.
+"""Xenograft panels: figures 2m and 2n, and the superseded CDK6-only pair.
 
 invivo_xenograft_CDK9_CDK7_combined.ipynb
   cell 3  builds `fc` and `ki`;  cell 5 -> figure 2m;  cell 7 -> figure 2n
 invivo_xenograft_CDK6_palbociclib.ipynb
-  cell 3  builds the CDK6 table;  cell 20 -> figure 4n;  cell 22 -> figure 4o
+  cell 3  builds the CDK6 table;  cell 20 and cell 22 -> the CDK6-only
+          volume and Ki67 panels, which the manuscript published as 4n and 4o
+          until the C018 ABE arm arrived
 
 Verified: the p-values the notebooks compute from these frames reproduce all
-four annotations on 2m, all eight on 2n, and all four on each of 4n and 4o.
+four annotations on 2m, all eight on 2n, and all four on each of the CDK6 pair.
+
+**`cdk6_tumor_volume` and `cdk6_ki67` are no longer manuscript panels.** The
+same mice are now drawn beside the CDK2 and CDK4 arms of the same experiment by
+`cdkbe.source_data.invivo_c018`, as figure 4n and supplementary 13h. They are
+kept here, out of the registries, because they are the published form of the
+figure this repository shipped before that: the numbers behind them are
+unchanged, and `tests/test_invivo_figures.py` still pins them against the
+p-values that version printed. `docs/DISCREPANCIES.md` items 38 and 39.
 """
 from __future__ import annotations
 import numpy as np
@@ -69,8 +79,8 @@ def _cdk6() -> pd.DataFrame:
     return io.read(paths.PROCESSED / "invivo" / "C018_CDK6_per_tumor_annotated.csv")
 
 
-def figure_4n() -> pd.DataFrame:
-    """CDK6 R46W tumour volume fold change, palbociclib, Day 7."""
+def cdk6_tumor_volume() -> pd.DataFrame:
+    """CDK6 R46W tumour volume fold change, palbociclib, Day 7 (was figure 4n)."""
     d = _cdk6()
     d = d[(d["Cohort"] == "CDK6 R46W") & (d["Day"] == "Day7")]
     return d[["MouseID", "Tag", "Cohort", "Genotype", "Genotype_label", "Drug",
@@ -78,8 +88,8 @@ def figure_4n() -> pd.DataFrame:
               "FoldChange", "log2FC"]]
 
 
-def figure_4o() -> pd.DataFrame:
-    """CDK6 R46W Ki67, palbociclib."""
+def cdk6_ki67() -> pd.DataFrame:
+    """CDK6 R46W Ki67, palbociclib (was figure 4o)."""
     d = _cdk6()
     d = d[d["Cohort"] == "CDK6 R46W"]
     return d[["MouseID", "Tag", "Cohort", "Genotype", "Genotype_label", "Drug",

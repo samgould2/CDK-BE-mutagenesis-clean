@@ -6,8 +6,8 @@ replicates each, 36 libraries in all (nf-core/rnaseq, STAR + Salmon):
 
     4m    cell-cycle marker gene heatmap, DMSO above palbociclib
     S13e  PCA of the 36 libraries
-    S13f  GSEA dotplot, five Hallmark sets by four variants (source only)
-    S13g  volcano grid, each variant against its matched NT control
+    S13f  volcano grid, each variant against its matched NT control
+    S13g  GSEA dotplot, five Hallmark sets by four variants (source only)
 
 This is **not** the T47D RNA-seq in `rnaseq_t47d.py`. That one is figure 5:
 four CDK4 genotypes, vehicle only, twelve libraries. The two were run months
@@ -46,7 +46,7 @@ Three things are worth stating because they change what comes out:
   the locator to matplotlib, which ticks every 10; the published panel ticks
   every 20. Same data, same limits -- see `docs/DISCREPANCIES.md` item 35.
 
-S13f is the one panel of the four that is not redrawn. Its dots encode NES by
+S13g is the one panel of the four that is not redrawn. Its dots encode NES by
 colour and FDR q-value by area, and the published values came out of a GSEA run
 whose permutation seed was not delivered, so a redraw here would print numbers
 that are close to the published ones rather than the published ones. What this
@@ -340,7 +340,7 @@ def panel_S13e(outdir=None, **_):
     return fig, pca_df
 
 
-# ------------------------------------------------------- S13g: the volcanos --
+# ------------------------------------------------------- S13f: the volcanos --
 
 LFC_THRESH, PADJ_THRESH = 1.0, 0.05
 X_LIM = 6          # fixed log2FC axis range
@@ -399,7 +399,7 @@ def labelled_genes() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def panel_S13g(outdir=None, **_):
+def panel_S13f(outdir=None, **_):
     """The 2x4 volcano grid: DMSO on top, palbociclib below."""
     try:
         from adjustText import adjust_text
@@ -483,11 +483,11 @@ def panel_S13g(outdir=None, **_):
         bb = axes[r, 0].get_position()
         fig.text(0.01, (bb.y0 + bb.y1) / 2, TREATMENT_LABELS[arm], rotation=90,
                  ha="left", va="center", fontsize=FS_ROW)
-    _save(fig, outdir, _STEM["S13g"])
+    _save(fig, outdir, _STEM["S13f"])
     return fig, volcano_counts()
 
 
-# ------------------------------------------------- S13f: the GSEA dot plot --
+# ------------------------------------------------- S13g: the GSEA dot plot --
 
 #: the five Hallmark sets the published dot plot draws, top to bottom
 GSEA_SETS = ["E2F Targets", "G2-M Checkpoint", "Mitotic Spindle",
@@ -548,7 +548,7 @@ def gsea_sets() -> pd.DataFrame:
 _STEM = {
     "4m": "marker_gene_panel_DMSO_palbo_stacked",
     "S13e": "PCA",
-    "S13g": "volcano_variant_vs_control",
+    "S13f": "volcano_variant_vs_control",
 }
 
 
@@ -575,16 +575,16 @@ def source(name: str) -> dict:
                                  "percent_variance": var_pct})
         return {"pca": pca_df, "variance_explained": variance}
     if name == "S13f":
-        return {"ranks": gsea_ranks(), "gene_sets": gsea_sets()}
-    if name == "S13g":
         return {"counts": volcano_counts(), "labelled_genes": labelled_genes()}
+    if name == "S13g":
+        return {"ranks": gsea_ranks(), "gene_sets": gsea_sets()}
     raise KeyError(name)
 
 
 MAIN_PANELS = {"4m": lambda: source("4m")}
 MAIN_FIGURES = {"4m": panel_4m}
 PANELS = {k: (lambda _p=k: source(_p)) for k in ("S13e", "S13f", "S13g")}
-FIGURES = {"S13e": panel_S13e, "S13g": panel_S13g}
+FIGURES = {"S13e": panel_S13e, "S13f": panel_S13f}
 
 #: `scripts/render_figures.py` reads this to name the file a panel produces
 PARTS = {k: [v] for k, v in _STEM.items()}

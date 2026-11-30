@@ -17,6 +17,7 @@ prose account of what these do and why; this is the index.
 | `cdkbe.beatseq.style` | Figure style matched to Gould et al., *A functional map of CDK-drug interactions* |
 | `cdkbe.boltz` | CDK9-ligand interaction fingerprints from Boltz-2 predicted complexes |
 | `cdkbe.boltz.ifp` | Loaders, the interaction fingerprint and the weighted PCA |
+| `cdkbe.c018_panel` | The C018 paired-flank endpoint panel: figure 4n and supplementary 13h |
 | `cdkbe.conservation` | Evolutionary conservation of the kinase pocket |
 | `cdkbe.conservation._paths` | Where the conservation modules read and write |
 | `cdkbe.conservation.blast_deep_search` | Taxon-stratified deep homolog search for the screened CDKs |
@@ -73,8 +74,9 @@ prose account of what these do and why; this is the index.
 | `cdkbe.source_data.editing_position` | Sensor editing by protospacer position (supplementary 3a, 3b) |
 | `cdkbe.source_data.essentiality_panels` | Early-essentiality panels (supplementary 16b-16e) |
 | `cdkbe.source_data.figure5` | Figure 5 -- which source panel each published panel is, and how to redraw it |
-| `cdkbe.source_data.invivo` | Xenograft panels |
-| `cdkbe.source_data.invivo_figures` | Draw the in vivo panels (figures 2m, 2n, 4n, 4o) |
+| `cdkbe.source_data.invivo` | Xenograft panels: figures 2m and 2n, and the superseded CDK6-only pair |
+| `cdkbe.source_data.invivo_c018` | Figure 4n and supplementary 13h: the C018 paired-flank xenograft endpoint |
+| `cdkbe.source_data.invivo_figures` | Draw the in vivo panels: figures 2m and 2n, plus the superseded CDK6 pair |
 | `cdkbe.source_data.klifs_msa` | KLIFS pocket resistance alignment (supplementary 15c) |
 | `cdkbe.source_data.klifs_resistance` | Clinically observed resistance mutations against the KLIFS pocket (supp 15b) |
 | `cdkbe.source_data.leukemia_burden` | B-ALL transplantation leukemia burden (supplementary 7f-7i) |

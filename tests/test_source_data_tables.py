@@ -70,7 +70,7 @@ def test_figure_4_carries_every_panel_this_repository_can_supply(sheets):
     """The case that went stale, pinned by name."""
     covered = panels_in(sheets, "Figure_4")
     assert {"4a", "4b", "4c", "4d", "4e", "4f", "4g", "4k", "4l",
-            "4n", "4o", "4p"} <= covered
+            "4n", "4o"} <= covered
 
 
 def test_no_sheet_is_a_block_of_numbers_with_nothing_naming_the_rows(sheets):

@@ -82,17 +82,28 @@ that runs is `cdkbe.source_data.rnaseq_t47d_palbo`. Do not confuse it with
 sample names and none of the libraries behind them (item 36).
 
 `raw/collaborator_panels/` holds the LNCaP and PC3 CDK12 packages
-(supplementary 11c, 11D-11K) and the T47D and MCF7 panels (figure 4g, 4i-4m
-and supplementary 13a-13j). The first group carries its values, its code and
-its published image, one folder per panel, and redraws here. Of the sixteen
-T47D/MCF7 panels, nine redraw: the four cell-cycle panels from their FlowJo
-export, figure 4g and supplementary 13a from values read back out of the
-published figure (`cdkbe.svg_values`), and figure 4m with supplementary 13e
-and 13g from the expression matrix in
-`processed/rnaseq/T47D_CDK_palbo_RNAseq/`. Supplementary 13f is **source
-only** -- its pre-ranked input ships, its NES and FDR values do not. The
-remaining six are included as the images that were published;
-`docs/COVERAGE.md` marks them **published image**.
+(supplementary 11c, 11D-11K), the T47D and MCF7 panels (figure 4g and 4i-4m,
+and most of supplementary 13), and the C018 xenograft package. The first group
+carries its values, its code and its published image, one folder per panel,
+and redraws here.
+
+Of the sixteen T47D/MCF7 panels, nine redraw: the four cell-cycle panels from
+their FlowJo export, figure 4g and supplementary 13a from values read back out
+of the published figure (`cdkbe.svg_values`), and figure 4m with supplementary
+13e and 13f from the expression matrix in
+`processed/rnaseq/T47D_CDK_palbo_RNAseq/`. Supplementary 13g, the GSEA dot
+plot, is **source only** -- its pre-ranked input ships, its NES and FDR values
+do not. Two more are no longer manuscript panels: the C018 ABE paired-flank
+plots were superseded when the endpoint table behind them arrived
+(`docs/DISCREPANCIES.md` item 38). The remaining four are included as the
+images that were published; `docs/COVERAGE.md` marks them **published image**.
+
+`collaborator_panels/C018_xenograft/` is the newest of them and the one that
+does not fit the pattern: it holds the notebook that drew figure 4n and
+supplementary 13h and the two panels it wrote, but not their input. That lives
+with the rest of the xenograft bench data, in
+`raw/invivo_xenograft/C018_ABE.csv` and `C018_CBE.csv`, and both panels redraw
+from it through `cdkbe.c018_panel`.
 
 ## Sanger sequencing
 
@@ -174,13 +185,13 @@ ship in `scripts/chimerax/structures/`.
 | `screen_editing` | 312 MB | 267 | per-sample sensor editing calls |
 | `screen_counts` | 211 MB | 305 | per-sample guide counts |
 | `flow` | 185 MB | 125 | flow cytometry exports |
-| `collaborator_panels` | 53 MB | 73 | panels contributed from elsewhere, with whatever data and code came with them |
+| `collaborator_panels` | 52 MB | 76 | panels contributed from elsewhere, with whatever data and code came with them |
 | `sanger` | 46 MB | 260 | 232 `.ab1` traces, their basecalls and `INDEX.csv`, which indexes all 288 |
 | `cdk9_boltz` | 8 MB | 252 | Boltz-2 predictions of CDK9 bound to four ligands |
 | `mtt_dose_response` | 2 MB | 67 | MTT/FACS dose-response plates |
 | `screen_classification` | 0 MB | 122 | guide classification |
 | `competition_assays` | 0 MB | 15 | competition time courses, by cell line |
-| `invivo_xenograft` | 0 MB | 5 | tumour volumes, Ki67, necrosis |
+| `invivo_xenograft` | 1 MB | 6 | tumour volumes, Ki67, necrosis; the C018 ABE and CBE endpoint tables |
 | `sample_key.xlsx` | 0 MB | 1 | sample -> condition key |
 
 ### `data/processed/`

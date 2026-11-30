@@ -20,10 +20,11 @@ from .t47d_cell_cycle import MAIN_PANELS as _cc_main_panels
 from .rnaseq_t47d_palbo import MAIN_PANELS as _palbo_main_panels
 from .klifs_msa import MAIN_PANELS as _kmsa_main_panels
 from .selection_allele_frequency import MAIN_PANELS as _sel_main_panels
-from .invivo import figure_2m, figure_2n, figure_4n, figure_4o
+from .invivo import figure_2m, figure_2n
+from .invivo_c018 import MAIN_PANELS as _c018_main_panels
 from .library import figure_1e, figure_1f
 from .screens import (figure_2a, figure_2b, figure_2h, figure_2i, figure_3a,
-                      figure_3b, figure_4a, figure_4b, figure_4p)
+                      figure_3b, figure_4a, figure_4b, figure_4o)
 from .rnaseq import figure_3f, figure_3g, figure_3h
 from .validation_mtt import stats as figure_3d
 from .rnaseq_t47d import figure_5f, figure_5g, figure_5h, figure_5i
@@ -46,8 +47,8 @@ PANELS = {
     "4f": figure_4f, "4g": _sel_main_panels["4g"],
     "4k": _cc_main_panels["4k"],
     "4m": _palbo_main_panels["4m"],
-    "4l": _cc_main_panels["4l"], "4p": figure_4p,
-    "4n": figure_4n, "4o": figure_4o,
+    "4l": _cc_main_panels["4l"],
+    "4n": _c018_main_panels["4n"], "4o": figure_4o,
     "5a": figure_5a, "5b": figure_5b, "5c": figure_5c, "5d": figure_5d,
     "5e": figure_5e, "5f": figure_5f, "5g": figure_5g, "5h": figure_5h,
     "5i": figure_5i, "5j": figure_5j, "5k": figure_5k,
@@ -67,13 +68,15 @@ def _drawn():
     from .figure5 import FIGURES as _f5
     from .structures import FIGURES as _struct
     from .invivo_figures import FIGURES as _inv
+    from .invivo_c018 import MAIN_FIGURES as _c018_main
     from .library_figures import FIGURES as _lib
     from .rnaseq_figures import FIGURES as _rna
     from .screen_figures import FIGURES as _scr
     from .validation_mtt import FIGURES as _vmtt
     merged = {}
-    for reg in (_lib, _scr, _rna, _vmtt, _inv, _f5, _amtt_main, _af, _struct,
-                _comp_main, _cc_main, _kmsa_main, _sel_main, _palbo_main):
+    for reg in (_lib, _scr, _rna, _vmtt, _inv, _c018_main, _f5, _amtt_main,
+                _af, _struct, _comp_main, _cc_main, _kmsa_main, _sel_main,
+                _palbo_main):
         merged.update(reg)
     unknown = sorted(set(merged) - set(PANELS))
     if unknown:  # a drawer registered under a panel that has no source data
@@ -109,11 +112,12 @@ def _supp():
     from . import rnaseq_volcanoes as _rvol
     from . import screen_dose_response as _sdr
     from . import supp_figures as _sup
+    from . import invivo_c018 as _c018
 
     panels, drawn = {}, {}
     for mod in (_cpd, _ep, _lb, _amtt, _sup, _kres, _kmsa, _ess, _bq,
                 _rvar, _sdr, _rvol, _boltz, _comp, _lncap, _cc, _sel,
-                _palbo):
+                _palbo, _c018):
         panels.update(mod.PANELS)
         drawn.update(mod.FIGURES)
     # Several of these modules also hold main-figure panels (2d and 2k share a

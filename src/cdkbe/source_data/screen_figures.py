@@ -388,7 +388,7 @@ def draw_2b(outdir=None, n=10, canonical=True, **kw):
 FIGURES["2b"] = draw_2b
 
 
-# ---------------------------------------------------------------- figure 4p
+# ---------------------------------------------------------------- figure 4o
 
 CDK46_CONDITIONS = {"RIBO": "Ribociclib", "ABEMA": "Abemaciclib", "PALBO": "Palbociclib"}
 CDK46_PALETTE = ["lightcoral", "indianred", "maroon"]
@@ -484,7 +484,7 @@ def _clinical_replicates(hits):
     return pd.DataFrame(rows)
 
 
-def draw_4p(outdir=None, n=15, canonical=True, min_perc=1, **kw):
+def draw_4o(outdir=None, n=15, canonical=True, min_perc=1, **kw):
     """CDK6 clinical resistance variants across the three CDK4/6 inhibitors."""
     from .. import counts as _c, logo_panel
     hits = _clinical_hits(n=n, canonical=canonical, min_perc=min_perc)
@@ -500,9 +500,9 @@ def draw_4p(outdir=None, n=15, canonical=True, min_perc=1, **kw):
         hue_order=list(CDK46_CONDITIONS.values()), xlabel="LFC",
         width=7.0, row_h=0.6, legend=False, min_perc=min_perc, **kw)
     if outdir is not None:
-        fig.savefig(str(outdir / "Figure_4p_CDK6_clinical_variants.pdf"),
+        fig.savefig(str(outdir / "Figure_4o_CDK6_clinical_variants.pdf"),
                     transparent=True, bbox_inches="tight")
     return fig, hits
 
 
-FIGURES["4p"] = draw_4p
+FIGURES["4o"] = draw_4o
