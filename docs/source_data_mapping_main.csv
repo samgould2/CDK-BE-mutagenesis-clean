@@ -36,7 +36,7 @@ figure4_v2,e,figures/chimerax/CDK2_active_site.png figures/chimerax/CDK2_active_
 figure4_v2,f,figures/CDK4_validation_v3.pdf,
 figure4_v2,g,lab-dropbox/cdk_variant_T47D_plot_t0_tf.svg,vendored to data/raw/collaborator_panels/T47D_MCF7/cdk_variant_T47D_plot_t0_tf.svg; the T47D pre- and post-selection plot
 figure4_v2,h,None,
-figure4_v2,i,lab-dropbox/C010_T47D_comp_foldchange_heatmap_horizontal.svg,vendored to data/raw/collaborator_panels/T47D_MCF7/C010_T47D_comp_foldchange_heatmap_horizontal.svg
+figure4_v2,i,lab-dropbox/C010_T47D_comp_foldchange_heatmap_horizontal.svg,vendored to data/raw/collaborator_panels/T47D_MCF7/C010_T47D_comp_foldchange_heatmap_horizontal.svg; redrawn by cdkbe.source_data.competition_assays.t47d_heatmap from the competition measurements in data/raw/competition_assays/T47D/. The vendored artwork's genotype label was corrected (docs/DISCREPANCIES.md item 40)
 figure4_v2,j,lab-dropbox/20261011_C014.png,vendored to data/raw/collaborator_panels/T47D_MCF7/20261011_C014.png
 figure4_v2,k,lab-dropbox/T47D_cell_cycle_stacked_Sphase_ABE.svg,"drawn from the FlowJo export vendored at data/raw/collaborator_panels/T47D_cell_cycle/20260908_T47D_cell_cycle.csv, with the delivered notebook and style module beside it"
 figure4_v2,l,lab-dropbox/T47D_cell_cycle_stacked_Sphase_CBE.svg,"drawn from the FlowJo export vendored at data/raw/collaborator_panels/T47D_cell_cycle/20260908_T47D_cell_cycle.csv, with the delivered notebook and style module beside it"

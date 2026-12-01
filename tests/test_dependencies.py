@@ -30,6 +30,16 @@ PROVIDES = {
     "adjustText": "adjusttext",
 }
 
+#: distribution name -> further top-level modules it also provides. Separate
+#: from PROVIDES because these are additions, not replacements: matplotlib
+#: installs `mpl_toolkits` beside `matplotlib`, so an import of it is covered
+#: by the matplotlib already in pyproject and must not be read as an
+#: undeclared dependency -- but matplotlib still has to be declared for it to
+#: count, which is why this is not an EXEMPT entry.
+ALSO_PROVIDES = {
+    "matplotlib": ("mpl_toolkits",),
+}
+
 #: imports that are deliberately not pip dependencies, with the reason
 EXEMPT = {
     "cdkbe": "this package",
@@ -82,6 +92,15 @@ def _local_modules() -> set:
 LOCAL = _local_modules()
 
 
+def _modules(distributions) -> set:
+    """Distribution names -> every top-level module they make importable."""
+    out = set()
+    for n in distributions:
+        out.add(PROVIDES.get(n, n).lower())
+        out.update(m.lower() for m in ALSO_PROVIDES.get(n, ()))
+    return out
+
+
 def _declared() -> set:
     """Module names pyproject makes installable, in any dependency group."""
     text = (ROOT / "pyproject.toml").read_text()
@@ -92,13 +111,13 @@ def _declared() -> set:
         import re
         names = set(re.findall(r'"([A-Za-z0-9_.\-]+)\s*[><=!]', text))
         names |= set(re.findall(r'"([A-Za-z0-9_.\-]+)"', text))
-        return {PROVIDES.get(n, n).lower() for n in names}
+        return _modules(names)
     deps = list(cfg["project"].get("dependencies", []))
     for group in cfg["project"].get("optional-dependencies", {}).values():
         deps += list(group)
     import re
     names = {re.split(r"[><=!\[;\s]", d, 1)[0] for d in deps}
-    return {PROVIDES.get(n, n).lower() for n in names}
+    return _modules(names)
 
 
 DECLARED = _declared()

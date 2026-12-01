@@ -14,14 +14,14 @@ silently.
 | | |
 |---|---|
 | published panels | 160 — 56 main, 104 supplementary |
-| redrawn from data here | **121** (44 main, 77 supplementary) |
+| redrawn from data here | **122** (45 main, 77 supplementary) |
 | source-data tables | 123 panels, in 22 workbooks — one per figure |
 | data shipped | ~1.7 GB, every file checksummed in `data/MANIFEST.csv` |
-| tests | 812, run against the real data |
+| tests | 821, run against the real data |
 
 Every panel is listed in [`docs/COVERAGE.md`](docs/COVERAGE.md) with its
 status. The ones not redrawn here are western blots, micrographs, Sanger
-traces and schematics, and four panels that are included as the images that
+traces and schematics, and three panels that are included as the images that
 were published.
 
 ---
@@ -113,9 +113,9 @@ Two rules the layout enforces:
 | `src/cdkbe/` | the package: 94 modules. `source_data/` has one module per group of panels, holding both the table and the drawing |
 | `notebooks/` | 26 notebooks, numbered in dependency order. `08_figures/` and `09_supplementary/` ship executed, so every panel is visible on GitHub without running anything |
 | `scripts/` | command-line entry points — render figures, build the workbooks, verify the data, drive ChimeraX |
-| `data/` | the four tiers below, ~1.7 GB, with `MANIFEST.csv` recording all 3,064 files' sizes and SHA-256s, and each file's original source path where it has one |
+| `data/` | the four tiers below, ~1.7 GB, with `MANIFEST.csv` recording all 3,067 files' sizes and SHA-256s, and each file's original source path where it has one |
 | `source_data_tables/` | 22 workbooks, one per figure, one sheet per panel, plus the Sanger supplement |
-| `tests/` | 812 checks against the real data, including byte-level comparisons with published artwork |
+| `tests/` | 821 checks against the real data, including byte-level comparisons with published artwork |
 | `pipeline/` | the read-level pipeline upstream of `data/raw/` — sensor extraction, CRISPResso, HGVSp quantification — with the cluster job files it ran as |
 | `docs/` | coverage, methods, data description, known differences, per-figure and per-module indexes |
 | `figures/` | render output. Not committed: a full ChimeraX render alone is 119 MB |
@@ -273,15 +273,16 @@ calls existed, a selection rule reconstructed from the figure it produced.
 None of them blocks a rebuild, and several are choices with two defensible
 answers rather than errors.
 
-Four panels are marked **published image** in `docs/COVERAGE.md`: they are
+Three panels are marked **published image** in `docs/COVERAGE.md`: they are
 included as the figure that was published rather than redrawn from a table.
-Eleven others in the same group are redrawn — four from the flow-cytometry
+Twelve others in the same group are redrawn — four from the flow-cytometry
 export behind them, two from values read back out of the published figure,
 which is exact for a plot drawn against a labelled linear axis
 (`cdkbe.svg_values`), three from the T47D RNA-seq matrix that arrived after
-the rest (`docs/DISCREPANCIES.md` item 35), and two from the xenograft
-endpoint tables that arrived after that (item 38, which also relabelled
-figure 4's tail and the second half of supplementary 13).
+the rest (`docs/DISCREPANCIES.md` item 35), two from the xenograft endpoint
+tables that arrived after that (item 38, which also relabelled figure 4's tail
+and the second half of supplementary 13), and one from the T47D competition
+measurements (item 41).
 
 ---
 

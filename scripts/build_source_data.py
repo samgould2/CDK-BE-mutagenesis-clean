@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Write the manuscript source-data workbooks: one .xlsx per figure, one sheet per panel.
 
-    python3 scripts/build_source_data.py [--out source_data_tables]
+    python3 scripts/build_source_data.py                 # every figure
+    python3 scripts/build_source_data.py 4 S13           # only these
 
 Each sheet is the frame the panel plots, reached by replaying that figure's own
 filters against data/processed/. An INDEX sheet lists every panel with its row
@@ -46,6 +47,10 @@ DESCRIPTIONS = {
     "3d": ("CDK12/13 variant validation MTT: LC50 fold shift vs matched NT control, "
            "extra-sum-of-squares F test, Holm adjusted",
            "FACS_dose_response_2024_8_22.ipynb cells 136, 142-143"),
+    "4i": ("T47D competition assay: BFP% fold change relative to T0, mean and "
+           "SEM of three replicates, with each variant's Welch test against "
+           "the NT control made with the same base editor",
+           "competition_assay.ipynb"),
     "4n": ("C018 xenograft tumour volume fold change, Day 7 / Day 1; CDK2 S261G, "
            "CDK4 I51V and CDK6 R46W against their matched NT flanks",
            "C018_boxplots.ipynb"),
@@ -150,7 +155,18 @@ def described(panel, descriptions, drawers):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[1] / "source_data_tables"))
+    # Rebuilding one book is not an optimisation: openpyxl rewrites a workbook
+    # whole, so a full run makes all 23 files show as modified whether or not
+    # a number in them changed, and a reviewer cannot see which panel moved.
+    ap.add_argument("figures", nargs="*", metavar="FIGURE",
+                    help="only these figures, as render_figures.py names them: "
+                         "4 S13. Default: all of them.")
     a = ap.parse_args()
+    wanted = {f.upper() for f in a.figures}
+
+    def selected(stem: str) -> bool:
+        """`stem` is "4" or "S13"; with no arguments everything is selected."""
+        return not wanted or stem.upper() in wanted
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 
     import re
@@ -215,6 +231,8 @@ def main():
     for panel in SUPP_PANELS:
         by_supp[int(re.match(r"S(\d+)", panel).group(1))].append(panel)
     for fignum, panels in sorted(by_supp.items()):
+        if not selected(f"S{fignum}"):
+            continue
         write_book(out / f"Supplementary_Figure_{fignum}.xlsx",
                    sorted(panels), SUPP_PANELS, SUPP_DESCRIPTIONS, SUPP_DRAWN)
 
@@ -223,8 +241,15 @@ def main():
         by_fig[panel[0]].append(panel)
 
     for fignum, panels in sorted(by_fig.items()):
+        if not selected(fignum):
+            continue
         xlsx = out / f"Figure_{fignum}.xlsx"
         write_book(xlsx, panels, PANELS, DESCRIPTIONS, DRAWN)
+
+    unknown = wanted - {f.upper() for f in by_fig} - {
+        f"S{n}" for n in by_supp}
+    if unknown:
+        print(f"no such figure: {', '.join(sorted(unknown))}")
 
 
 if __name__ == "__main__":

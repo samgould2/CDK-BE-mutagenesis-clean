@@ -45,6 +45,7 @@ PANELS = {
     "4a": figure_4a, "4b": figure_4b, "4c": _struct_panels["4c"],
     "4d": _struct_panels["4d"], "4e": _struct_panels["4e"],
     "4f": figure_4f, "4g": _sel_main_panels["4g"],
+    "4i": _comp_main_panels["4i"],
     "4k": _cc_main_panels["4k"],
     "4m": _palbo_main_panels["4m"],
     "4l": _cc_main_panels["4l"],

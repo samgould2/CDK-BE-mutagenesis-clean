@@ -2,7 +2,8 @@
 
 What this repository cannot yet rebuild, what it is waiting on from elsewhere,
 and the questions that need an author's answer rather than code. Written
-2026-11-30, after the C018 ABE arm landed (`DISCREPANCIES.md` item 38).
+2026-11-30 after the C018 ABE arm landed (`DISCREPANCIES.md` item 38);
+updated 2026-12-01 when 4i's measurements landed (item 41).
 
 `COVERAGE.md` is the generated, per-panel version of the first section and is
 always the authority on counts; this file says *why* each row is where it is,
@@ -78,7 +79,7 @@ Unchanged by this work, repeated here so the list is in one place:
 
 ## 2. Panels this repository does not draw
 
-**160 published panels: 121 redrawn here, 39 not.** The 39 break down as:
+**160 published panels: 122 redrawn here, 38 not.** The 38 break down as:
 
 ### 2.1 Eighteen panels with no underlying data (expected, not a gap)
 
@@ -86,12 +87,18 @@ Ten main (1a–1d, 2e, 2g, 2l, 2o, 3e, 4h) and eight supplementary (S5d, S6c,
 S6d, S7b, S7d, S9c, S10c, S10d). The mapping's own `None` — schematics,
 illustrations, western blots and Sanger traces. Nothing to reproduce.
 
-### 2.2 Four panels included as the published image
+### 2.2 Three panels included as the published image
 
-4i, 4j, S13b and S13i. Their values are encoded as geometry a redraw cannot
-read back — a heatmap's fill, a dot plot's area, a micrograph. The reasoning
-is `DISCREPANCIES.md` item 26, and it has now shrunk three times; these four
-are what is left.
+4j, S13b and S13i. Their values are encoded as geometry a redraw cannot read
+back — a dot plot's area, a logo plate, a micrograph. The reasoning is
+`DISCREPANCIES.md` item 26, and it has now shrunk four times; these three are
+what is left, and none of them looks likely to move without a fresh delivery.
+
+**These three have not been spell-checked.** Artwork panels cannot be checked
+by grep: they hold no live text, only glyph paths. 4i turned out to label CDK2
+S261G as `CDK2 S162G` (item 40), and it was found only by decoding the glyph
+references back to characters. The other three should be read the same way
+before submission — `tests/test_t47d_competition.py` has the decoder.
 
 ### 2.3 Two panels that are source only
 
@@ -207,4 +214,12 @@ For the record, so the list above is read against the right baseline.
   out of the registries and still tested, as the previous published form.
 * `20261022_C018.csv` took its delivered name, `C018_CBE.csv`, rather than
   shipping a second byte-identical copy.
-* 810 tests pass; `verify_data.py` reports 3,064 files with no drift.
+* Figure 4i's `CDK2 S162G` label was corrected to `CDK2 S261G` (item 40) —
+  the only deliberate write under `data/raw/` in the repository.
+* The T47D competition measurements arrived, so 4i is now **drawn** from them
+  rather than shipped as artwork (item 41), reproducing the published panel
+  exactly. It is the one panel of its family held as the measurement rather
+  than as a delivered fold change.
+* `scripts/build_source_data.py` now takes a figure selector, so correcting
+  one panel rewrites one workbook instead of all 23.
+* 821 tests pass; `verify_data.py` reports 3,067 files with no drift.

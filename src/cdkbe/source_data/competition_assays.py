@@ -372,11 +372,201 @@ def ball_panel(panel: str, outdir=None, **_):
     return fig, d
 
 
+# ------------------------------------------------------------ T47D, 4i ---
+#
+# Figure 4i is the one panel of this family delivered with the measurement
+# rather than the fold change. The two CSVs carry BFP% at T0 and at each of
+# three Tf replicates, so the fold change is computed here -- which is why the
+# module docstring's "nothing re-derives a fold change" has this exception.
+#
+# It is also the only one of the family that is not drawn by `heatmap`. Four
+# things differ and none of them is cosmetic: the colour scale is two-slope
+# about 1 rather than linear 0-5.5, the test is Welch rather than equal
+# variance and is Bonferroni-corrected across all eight comparisons, each
+# variant is tested against the NT made with *its own* base editor rather than
+# against one shared control, and the star sits in its own text below the value
+# rather than on a third line of the annotation. Bending `heatmap` far enough
+# to cover all four would make it worse at the five panels it already draws.
+
+T47D = ASSAYS / "T47D"
+
+#: treatment -> the delivered file. The arm names are the panel's row labels.
+T47D_FILES = {"DMSO": "C010_T47D_comp_veh.csv",
+              "Palbociclib": "C010_T47D_comp_palbo.csv"}
+
+#: each variant is tested against the NT control made with the same editor,
+#: not against a single shared control
+T47D_MATCHED_NT = {"CDK2 S261G": "ABE NT", "CDK4 I51V": "ABE NT",
+                   "CDK6 G53S_M54I": "CBE NT", "CDK6 R44C_R46W": "CBE NT"}
+T47D_CONTROLS = ("ABE NT", "CBE NT")
+
+#: column order on the panel: the controls first, then the variants as the
+#: delivered CSV lists them
+T47D_ORDER = list(T47D_CONTROLS) + list(T47D_MATCHED_NT)
+
+T47D_CBAR_TICKS = [0, 0.5, 1, 1.5]
+
+
+def t47d_replicates() -> pd.DataFrame:
+    """Figure 4i's measurements: BFP% at T0 and Tf, and the fold change.
+
+    -> columns variant, treatment, replicate, bfp_T0, bfp_Tf, fold_change
+
+    T0 is one reading per variant, shared by that variant's three Tf
+    replicates and by both treatment arms -- the arms were split after the
+    baseline, so the same number appears in both files and in all three rows.
+    """
+    rows = []
+    for treatment, name in T47D_FILES.items():
+        d = pd.read_csv(T47D / name)
+        d.columns = d.columns.str.strip()
+        d["variant"] = d["variant"].str.strip()
+        tf_cols = sorted([c for c in d.columns if c.lower().startswith("tf_rep")],
+                         key=lambda c: int(c.rsplit("rep", 1)[1]))
+        for _, r in d.iterrows():
+            t0 = float(r["T0"])
+            for i, c in enumerate(tf_cols, start=1):
+                tf = float(r[c])
+                rows.append({"variant": r["variant"], "treatment": treatment,
+                             "replicate": i, "bfp_T0": t0, "bfp_Tf": tf,
+                             "fold_change": tf / t0})
+    d = pd.DataFrame(rows)
+    missing = [v for v in T47D_ORDER if v not in set(d["variant"])]
+    assert not missing, f"figure 4i: no measurements for {missing}"
+    order = {v: i for i, v in enumerate(T47D_ORDER)}
+    torder = {t: i for i, t in enumerate(T47D_FILES)}
+    d = d.assign(_v=d["variant"].map(order), _t=d["treatment"].map(torder))
+    return (d.sort_values(["_t", "_v", "replicate"])
+             .drop(columns=["_v", "_t"]).reset_index(drop=True))
+
+
+def t47d_source() -> pd.DataFrame:
+    """Figure 4i's sheet: one row per cell, with the statistics behind its star.
+
+    Welch's two-sided t-test of the variant's three fold changes against its
+    matched NT control's, within the treatment arm, Bonferroni-corrected across
+    all eight tests (four variants x two arms). The controls are not tested
+    against themselves and carry no star.
+    """
+    d = t47d_replicates()
+
+    def fc(variant, treatment):
+        return d[(d["variant"] == variant)
+                 & (d["treatment"] == treatment)]["fold_change"].to_numpy()
+
+    raw = {}
+    for treatment in T47D_FILES:
+        for variant, nt in T47D_MATCHED_NT.items():
+            raw[(variant, treatment)] = scipy.stats.ttest_ind(
+                fc(variant, treatment), fc(nt, treatment), equal_var=False).pvalue
+    n_tests = len(raw)
+
+    rows = []
+    for treatment in T47D_FILES:
+        for variant in T47D_ORDER:
+            x = fc(variant, treatment)
+            p = raw.get((variant, treatment), np.nan)
+            p_adj = np.nan if np.isnan(p) else min(p * n_tests, 1.0)
+            rows.append({
+                "panel": "4i", "variant": variant, "treatment": treatment,
+                "vs": T47D_MATCHED_NT.get(variant, ""), "n": len(x),
+                "mean": x.mean(), "sd": x.std(ddof=1),
+                "sem": x.std(ddof=1) / np.sqrt(len(x)),
+                "p_vs_matched_NT": p, "p_bonferroni": p_adj, "n_tests": n_tests,
+                # `_stars` prints "ns" below 0.05 for the other panels of this
+                # family; 4i leaves a non-significant cell blank, as published
+                "significance": ("" if np.isnan(p_adj) or p_adj >= 0.05
+                                 else _stars(p_adj)),
+            })
+    return pd.DataFrame(rows)
+
+
+def _t47d_label(variant: str) -> str:
+    """'CDK6 R44C_R46W' -> italic gene on line one, the substitution on line two.
+
+    The controls are editors, not genes, so they stay upright.
+    """
+    gene, _, rest = variant.partition(" ")
+    top = gene if variant in T47D_CONTROLS else rf"$\mathit{{{gene}}}$"
+    return f"{top}\n{rest}" if rest else top
+
+
+#: the delivered notebook sets these before drawing, and they change the file:
+#: `\mathit` is taken from `mathtext.it`, so the gene names in the column
+#: labels are DejaVu Sans Oblique while everything around them is Helvetica.
+T47D_RC = {"font.family": "Helvetica", "mathtext.fontset": "custom",
+           "mathtext.rm": "Helvetica", "mathtext.it": "DejaVu Sans:italic",
+           "mathtext.bf": "Helvetica:bold"}
+
+
+def t47d_heatmap(outdir=None, **_):
+    """Figure 4i: T47D competition fold change, treatments as rows.
+
+    -> (figure, the panel's source-data sheet)
+    """
+    from matplotlib.colors import TwoSlopeNorm
+    from mpl_toolkits.axes_grid1 import make_axes_locatable
+
+    s = t47d_source().set_index(["treatment", "variant"])
+    treatments = list(T47D_FILES)
+    n_rows, n_cols = len(treatments), len(T47D_ORDER)
+    means = np.array([[s.loc[(t, v), "mean"] for v in T47D_ORDER]
+                      for t in treatments])
+    sems = np.array([[s.loc[(t, v), "sem"] for v in T47D_ORDER]
+                     for t in treatments])
+
+    with mpl.rc_context(T47D_RC):
+        fig, ax = plt.subplots(figsize=(0.7 * n_cols + 1.5, 0.42 * n_rows + 1))
+        norm = TwoSlopeNorm(vmin=0, vcenter=1, vmax=max(means.max(), 1.01))
+        cmap = plt.get_cmap(CMAP)
+        im = ax.imshow(means, cmap=cmap, norm=norm, aspect="auto")
+
+        for i, treatment in enumerate(treatments):
+            for j, variant in enumerate(T47D_ORDER):
+                rgba = cmap(norm(means[i, j]))
+                # the delivered notebook picks the annotation colour from the
+                # cell's perceived brightness, so a dark fill gets white text
+                brightness = 0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]
+                colour = "white" if brightness < 0.55 else "black"
+                ax.text(j, i, f"{means[i, j]:.2f} \u00b1 {sems[i, j]:.2f}",
+                        ha="center", va="center", fontsize=8, color=colour)
+                star = s.loc[(treatment, variant), "significance"]
+                if star:
+                    ax.text(j, i + 0.22, star, ha="center", va="center",
+                            fontsize=8, color=colour, fontweight="bold")
+
+        ax.set_yticks(range(n_rows))
+        ax.set_yticklabels(treatments, fontsize=8)
+        ax.set_xticks(range(n_cols))
+        ax.set_xticklabels([_t47d_label(v) for v in T47D_ORDER], fontsize=8)
+        ax.set_xticks(np.arange(-0.5, n_cols, 1), minor=True)
+        ax.set_yticks(np.arange(-0.5, n_rows, 1), minor=True)
+        ax.grid(which="minor", color="black", linewidth=0.3)
+        for spine in ax.spines.values():
+            spine.set_linewidth(0.3)
+        ax.tick_params(which="major", length=3, width=0.5)
+        ax.tick_params(which="minor", left=False, bottom=False, top=False)
+        ax.tick_params(which="major", left=False)
+
+        cax = make_axes_locatable(ax).append_axes("right", size=0.15, pad=0.15)
+        cbar = fig.colorbar(im, cax=cax)
+        cbar.set_ticks(T47D_CBAR_TICKS)
+        cbar.set_label(CBAR_LABEL, fontsize=8)
+        cbar.ax.tick_params(labelsize=8)
+        cbar.outline.set_linewidth(0.3)
+        fig.tight_layout()
+        if outdir is not None:
+            fig.savefig(str(Path(outdir) / f"{_STEM['4i']}.pdf"),
+                        transparent=True, bbox_inches="tight")
+    return fig, t47d_source()
+
+
 # --------------------------------------------------------------- registry ---
 
 #: the file name each panel writes, kept close to the delivered artwork's own
 _STEM = {
     "2f": "CDK9_L156F_I157V_KI_CompAssay_heatmap",
+    "4i": "C010_T47D_comp_foldchange_heatmap_horizontal",
     "S7c": "mCDK9_L156F_protac_competition",
     "S7e": "mCDK7_L18F_SY5609_competition",
     "S10f": "CDK12_CDK13_HQ461_CompAssay_heatmap",
@@ -394,8 +584,8 @@ def _wrap(panel: str, fn):
     return drawer
 
 
-MAIN_PANELS = {"2f": lambda: source("2f")}
-MAIN_FIGURES = {"2f": _wrap("2f", heatmap)}
+MAIN_PANELS = {"2f": lambda: source("2f"), "4i": t47d_source}
+MAIN_FIGURES = {"2f": _wrap("2f", heatmap), "4i": t47d_heatmap}
 
 PANELS = {k: (lambda _p=k: source(_p)) for k in
           ("S10f", "S10g", "S11b", "S11I")}

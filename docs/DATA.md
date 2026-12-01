@@ -57,11 +57,14 @@ rerunning that notebook.
 Two trees under `raw/` were produced outside this project's own sequencing and
 bench work.
 
-`raw/competition_assays/` holds the flow competition-assay fold changes behind
-figure 2f and supplementary 7c, 7e, 10f, 10g, 11b and 11i: three replicates per
-condition, with the contributors' own `README.txt` explaining each file. Those
-replicate values are the form the experiment is held in here, and every panel
-built on them is drawn from them.
+`raw/competition_assays/` holds the flow competition-assay data behind figure
+2f, figure 4i and supplementary 7c, 7e, 10f, 10g, 11b and 11i, one directory
+per cell line, with the contributors' own `README.txt` explaining each file.
+Most of it is three delivered fold changes per condition, and that is the form
+the experiment is held in here. `T47D/` is the exception: it carries the
+measurement the fold change is computed from -- BFP% at T0 and at each of
+three Tf replicates -- plus the notebook that drew figure 4i from it
+(`docs/DISCREPANCIES.md` item 41).
 
 Two delivered RNA-seq trees sit under `processed/rnaseq/`, as `PC3_RNAseq/`
 and `LNCaP_RNAseq/`. Both were renamed on arrival -- the delivered names
@@ -87,15 +90,16 @@ and most of supplementary 13), and the C018 xenograft package. The first group
 carries its values, its code and its published image, one folder per panel,
 and redraws here.
 
-Of the sixteen T47D/MCF7 panels, nine redraw: the four cell-cycle panels from
+Of the sixteen T47D/MCF7 panels, ten redraw: the four cell-cycle panels from
 their FlowJo export, figure 4g and supplementary 13a from values read back out
 of the published figure (`cdkbe.svg_values`), and figure 4m with supplementary
 13e and 13f from the expression matrix in
-`processed/rnaseq/T47D_CDK_palbo_RNAseq/`. Supplementary 13g, the GSEA dot
+`processed/rnaseq/T47D_CDK_palbo_RNAseq/`, and figure 4i from the competition
+measurements in `raw/competition_assays/T47D/` (item 41). Supplementary 13g, the GSEA dot
 plot, is **source only** -- its pre-ranked input ships, its NES and FDR values
 do not. Two more are no longer manuscript panels: the C018 ABE paired-flank
 plots were superseded when the endpoint table behind them arrived
-(`docs/DISCREPANCIES.md` item 38). The remaining four are included as the
+(`docs/DISCREPANCIES.md` item 38). The remaining three are included as the
 images that were published; `docs/COVERAGE.md` marks them **published image**.
 
 `collaborator_panels/C018_xenograft/` is the newest of them and the one that
@@ -190,7 +194,7 @@ ship in `scripts/chimerax/structures/`.
 | `cdk9_boltz` | 8 MB | 252 | Boltz-2 predictions of CDK9 bound to four ligands |
 | `mtt_dose_response` | 2 MB | 67 | MTT/FACS dose-response plates |
 | `screen_classification` | 0 MB | 122 | guide classification |
-| `competition_assays` | 0 MB | 15 | competition time courses, by cell line |
+| `competition_assays` | 0 MB | 18 | competition time courses, by cell line |
 | `invivo_xenograft` | 1 MB | 6 | tumour volumes, Ki67, necrosis; the C018 ABE and CBE endpoint tables |
 | `sample_key.xlsx` | 0 MB | 1 | sample -> condition key |
 

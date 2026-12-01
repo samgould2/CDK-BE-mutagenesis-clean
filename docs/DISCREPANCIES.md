@@ -768,10 +768,10 @@ recomputes them.
 Figure 4g, 4i-4m and supplementary 13a-13j were contributed as finished
 figures: fourteen `.svg` and two `.png`, under
 `data/raw/collaborator_panels/T47D_MCF7/`. Nine of them are redrawn here --
-items 27, 31 and 35 -- one is **source only** (the GSEA dot plot, item 35),
-two are no longer manuscript panels at all (the C018 ABE paired flanks, item
-38), and `docs/COVERAGE.md` marks the remaining four **published image**: 4i,
-4j, S13b and S13i.
+items 27, 31, 35 and 41 -- one is **source only** (the GSEA dot plot, item
+35), two are no longer manuscript panels at all (the C018 ABE paired flanks,
+item 38), and `docs/COVERAGE.md` marks the remaining three **published
+image**: 4j, S13b and S13i.
 
 Panel letters in this item are the ones those panels carried when it was
 written. Item 38 moved several of them: the GSEA dot plot is now S13g, the
@@ -782,7 +782,8 @@ figure-only. The four cell-cycle panels came with their measurements from the
 start (item 27); 4g and S13a were read back out of their own artwork (item
 31); 4m, the PCA and the volcano grid now redraw from the expression matrix
 that arrived afterwards (item 35), which also supplied the GSEA dot plot's
-input; and the C018 xenograft endpoint tables closed the last three (item 38).
+input; the C018 xenograft endpoint tables closed three more (item 38); and the
+T47D competition measurements closed 4i (item 41).
 
 For the six that are left, this repository has the figure and not the table.
 Some of the SVGs carry their labels as real text -- enough to say that
@@ -1260,3 +1261,114 @@ one-sided, and in the Control arm 0.12 becomes 0.94.
 
 **Open:** which convention the manuscript should print. The panels as
 delivered are two-sided throughout, and this repository reproduces them.
+
+---
+
+## 40. Figure 4i's CDK2 label was a digit transposition, and is corrected
+
+**Status: corrected in the vendored panel. The published figure says
+`CDK2 S162G`; there is no such variant.**
+
+The T47D competition fold-change heatmap labels its third column
+`CDK2 S162G`. The variant is **S261G** -- the two middle digits are
+transposed. Every other panel in the manuscript that names it is right:
+2m/2n's siblings, the T47D and MCF7 selection plots, the cell-cycle stacks,
+the PCA, the volcano grid, the Sanger logo plates, and both C018 xenograft
+panels all print `CDK2 S261G`. This one panel is the only place the wrong
+spelling appears, and `cdkbe.source_data` never read it, so no number
+anywhere in this repository was computed under the wrong name.
+
+It was not found by searching, because the panel carries no live text: it was
+rendered with `pdf.fonttype 3`, so every character is a `<use>` pointing at a
+glyph path and the string `S162G` exists in the file only as a matplotlib
+comment. Decoding the glyph references back to characters is what turned it
+up, and is worth remembering as the way to read any of the artwork panels.
+
+**What was changed.** The label is five glyph references at fixed x offsets --
+`S 1 6 2 G`. Helvetica's digits are tabular, and all three advance by the same
+55.615234 units here, so correcting the transposition is a swap of which glyph
+the second and fourth reference point at; every coordinate is left exactly as
+the original renderer laid it out. The diff is three lines: two `xlink:href`
+values and the matplotlib comment. Nothing else in the panel moved -- not a
+cell value, not a fill, not the colour bar.
+
+**This is a deliberate write under `data/raw/`**, which the repository
+otherwise forbids, and it is the only one. The justification is that the panel
+*is* the published figure here -- 4i is marked **published image**, so there is
+no code path that could correct the label downstream, and leaving it would mean
+shipping a figure naming a variant that does not exist. The file as delivered
+is recoverable from git history -- it entered at `e51d19d` and was untouched
+until this correction, so `git show dd4fe1a:<path>` returns it. Its original
+SHA-256 was `c03d478f...`; `data/MANIFEST.csv` now records the corrected
+`a9f50871...` with a note saying why it moved.
+
+**No source data was affected**, because 4i has none. The C010 T47D
+competition experiment is not in this repository --
+`data/raw/competition_assays/` holds A549, B-ALL, LNCaP and PC3 -- and the
+panel has no sheet in `source_data_tables/Figure_4.xlsx`. The only other file
+that held the old label was `notebooks/08_figures/figure_04.ipynb`, which
+displays the artwork and had the pre-correction copy in its stored output;
+that notebook was re-executed.
+
+**Closed by item 41.** This item ended by noting that 4i prints all twelve of
+its cell values as text, so it could be given source data read back out of its
+own artwork. That turned out to be unnecessary: the measurements behind it
+were delivered instead, and 4i is now redrawn from them. The redraw reproduces
+the corrected label, so this correction and that one agree -- had the typo not
+been fixed first, `tests/test_t47d_competition.py` would have failed on it.
+
+---
+
+## 41. Figure 4i's measurements arrived, and it is redrawn
+
+**Status: reproduces the published panel exactly -- every cell, every star,
+every label.**
+
+4i was the last of the T47D/MCF7 panels held as artwork for a reason that
+turned out to be contingent rather than structural: the experiment behind it
+was not in this repository. `data/raw/competition_assays/` had A549, B-ALL,
+LNCaP and PC3 but no T47D, so the panel's twelve fold changes existed here
+only as the figure.
+
+The two delivered CSVs are now under `data/raw/competition_assays/T47D/`, with
+the notebook that drew the panel beside them. They are **rawer than the rest
+of the family**: the other competition files are delivered fold changes, while
+these carry the measurement -- BFP% at T0 and at each of three Tf replicates --
+so the fold change is computed here. That is the one exception to
+`competition_assays.py`'s "nothing re-derives a fold change".
+
+**Why it is not drawn by `heatmap`.** The other five panels of the family share
+one drawer. 4i differs in four ways, none cosmetic:
+
+| | the other five | 4i |
+|---|---|---|
+| colour scale | linear, 0 to 5.5 | two-slope about 1, vmax from the data |
+| test | t-test, equal variance | Welch |
+| correction | none | Bonferroni over all eight tests |
+| control | one shared NT per panel | the NT made with the *same* base editor |
+
+The star also sits in its own text below the value rather than on a third line
+of the annotation. Bending the shared drawer far enough to cover all of that
+would make it worse at the five panels it already draws, so `t47d_heatmap` is
+its own function in the same module.
+
+**The matched control is the part worth stating.** CDK2 S261G and CDK4 I51V
+are ABE-derived and are tested against ABE NT; the two CDK6 variants are
+CBE-derived and are tested against CBE NT. The two controls behave differently
+under palbociclib -- ABE NT sits at 1.00 and CBE NT at 0.71 -- so testing every
+variant against a single control would change all four p-values.
+
+**The directory is named for the cell line, not the panel.** It is
+`competition_assays/T47D/`, matching A549, B-ALL, LNCaP and PC3, and not
+`competition_assays/4i/`. Panel letters move -- item 28 moved figure 4's tail
+once and item 38 moved it again -- and a data directory named after one would
+be wrong the next time that happens.
+
+**N = 3 replicates, described as technical.** The delivered notebook's own
+comment says "N=3 technical replicates per construct per treatment", while
+`competition_assays/README.txt` describes the A549 files as biological
+triplicates. The panels are drawn the same way either way, and SEM over three
+values is what both print, but the two are not the same claim.
+
+**Open:** whether the three Tf readings are technical or biological
+replicates, since the figure legend should say.

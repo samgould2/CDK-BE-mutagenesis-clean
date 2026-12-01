@@ -49,8 +49,8 @@ FIGS = {
    # regenerate these. The files are under data/raw/collaborator_panels/.
    "g": ("T47D pre- and post-selection plot",
          "data/raw/collaborator_panels/T47D_MCF7/cdk_variant_T47D_plot_t0_tf.svg", "artwork"),
-   "i": ("T47D competition fold-change heatmap",
-         "data/raw/collaborator_panels/T47D_MCF7/C010_T47D_comp_foldchange_heatmap_horizontal.svg", "artwork"),
+   "i": ("T47D competition fold change, relative to T0",
+         "data/raw/competition_assays/T47D (competition_assay.ipynb)", "figure"),
    "j": ("C014",
          "data/raw/collaborator_panels/T47D_MCF7/20261011_C014.png", "artwork"),
    "k": ("T47D %S phase, ABE-derived lines",

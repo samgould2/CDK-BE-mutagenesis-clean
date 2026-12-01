@@ -311,7 +311,7 @@ z
        <use xlink:href="#DejaVuSans-Oblique-4b" transform="translate(146.826172 0.78125)"/>
        <use xlink:href="#Helvetica-32" transform="translate(212.402344 0.78125)"/>
       </g>
-      <!-- S162G -->
+      <!-- S261G -->
       <g transform="translate(158.054583 115.38075) scale(0.08 -0.08)">
        <defs>
         <path id="Helvetica-53" d="M 894 1481 
@@ -420,9 +420,9 @@ z
 " transform="scale(0.015625)"/>
        </defs>
        <use xlink:href="#Helvetica-53"/>
-       <use xlink:href="#Helvetica-31" transform="translate(66.699219 0)"/>
+       <use xlink:href="#Helvetica-32" transform="translate(66.699219 0)"/>
        <use xlink:href="#Helvetica-36" transform="translate(122.314453 0)"/>
-       <use xlink:href="#Helvetica-32" transform="translate(177.929688 0)"/>
+       <use xlink:href="#Helvetica-31" transform="translate(177.929688 0)"/>
        <use xlink:href="#Helvetica-47" transform="translate(233.544922 0)"/>
       </g>
      </g>
